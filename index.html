@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shree Manju Homoeopathic Clinic And Health Care Centre - Natural Healing</title>
+<link 
+href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" 
+rel="stylesheet"
+integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5BujZqJLB" crossorigin="anonymous">
+<link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5BujZqJLB"
+        crossorigin="anonymous"
+     />
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        header {
+            background: linear-gradient(135deg, #4a90e2, #7b68ee);
+            color: white;
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            line-height: 1.2;
+        }
+
+        .logo img {
+            width: 48px;
+            height: 48px;
+            object-fit: cover;
+            border-radius: 50%;
+            background: white;
+            padding: 3px;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #ffd700;
+        }
+
+        .mobile-menu {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        .hero {
+            background: linear-gradient(rgba(74,144,226,0.9), rgba(123,104,238,0.9)), 
+                        url('data:image/svg+xml,<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 600\"><rect fill=\"%23e8f4fd\" width=\"1200\" height=\"600\"/><circle fill=\"%234a90e2\" opacity=\"0.1\" cx=\"200\" cy=\"150\" r=\"100\"/><circle fill=\"%237b68ee\" opacity=\"0.1\" cx=\"1000\" cy=\"400\" r=\"150\"/><path fill=\"%23f0f8ff\" d=\"M0 300 Q300 200 600 300 T1200 300\"/></svg>');
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            margin-top: 70px;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .hero-content p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            animation: fadeInUp 1s ease-out 0.2s both;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: #ffd700;
+            color: #333;
+            padding: 18px 38px;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 1.25rem;
+            transition: all 0.3s;
+            animation: fadeInUp 1s ease-out 0.4s both;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(255,215,0,0.4);
+        }
+
+        section {
+            padding: 80px 0;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            color: #4a90e2;
+        }
+
+        .about {
+            background: #f8f9ff;
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .about-text p {
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+            color: #666;
+        }
+
+        .about-image {
+            text-align: center;
+        }
+
+        .about-image img {
+            max-width: 100%;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+
+        .doctor-name {
+            margin-top: 14px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #4a90e2;
+        }
+
+        .doctor-subtitle {
+            font-size: 0.98rem;
+            color: #666;
+        }
+
+        .about-badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 1.5rem;
+        }
+
+        .about-badge {
+            background: white;
+            border: 1px solid #dbe7ff;
+            color: #4a90e2;
+            padding: 10px 16px;
+            border-radius: 999px;
+            font-weight: 600;
+            box-shadow: 0 8px 18px rgba(74, 144, 226, 0.08);
+        }
+
+        .about-highlight {
+            background: linear-gradient(135deg, #4a90e2, #7b68ee);
+            color: white;
+            padding: 18px 20px;
+            border-radius: 18px;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 14px 30px rgba(74, 144, 226, 0.18);
+        }
+
+        .about-highlight h3 {
+            margin-bottom: 6px;
+            font-size: 1.4rem;
+        }
+
+        .about-highlight p {
+            margin: 0;
+            color: rgba(255,255,255,0.95);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .service-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+
+        .service-icon {
+            font-size: 3rem;
+            color: #7b68ee;
+            margin-bottom: 1rem;
+        }
+
+        .testimonial {
+            background: #4a90e2;
+            color: white;
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .testimonial-card {
+            background: rgba(255,255,255,0.1);
+            padding: 2rem;
+            border-radius: 20px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+        }
+
+        .stars {
+            color: #ffd700;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .contact {
+            background: linear-gradient(135deg, #4a90e2, #7b68ee);
+            color: white;
+        }
+
+        .contact-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            margin-top: 2rem;
+            align-items: start;
+        }
+
+        .contact-info h3 {
+            color: #ffd700;
+            margin-bottom: 1.5rem;
+            font-size: 2rem;
+        }
+
+        .contact-cards {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1rem;
+        }
+
+        .contact-card {
+            background: rgba(255,255,255,0.12);
+            padding: 1.2rem 1.4rem;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+        }
+
+        .contact-card i {
+            font-size: 1.5rem;
+            color: #ffd700;
+            min-width: 28px;
+        }
+
+        .contact-card strong {
+            display: block;
+            margin-bottom: 4px;
+            color: #fff;
+            font-size: 1.05rem;
+        }
+
+        .contact-card span {
+            color: rgba(255,255,255,0.95);
+            font-size: 1rem;
+        }
+
+        .contact-form {
+            background: rgba(255,255,255,0.1);
+            padding: 2rem;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 10px;
+            background: rgba(255,255,255,0.9);
+            font-size: 1rem;
+        }
+
+        .form-group textarea {
+            height: 120px;
+            resize: vertical;
+        }
+
+        .action-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 1.2rem;
+            flex-wrap: wrap;
+            margin: 1rem 0 2rem;
+        }
+
+        .btn.call,
+        .btn.wa {
+            padding: 18px 34px;
+            font-size: 1.3rem;
+            font-weight: 700;
+            border-radius: 999px;
+            text-decoration: none;
+            color: white;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .btn.call {
+            background: #28a745;
+        }
+
+        .btn.wa {
+            background: #25d366;
+        }
+
+        .btn.call:hover,
+        .btn.wa:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.18);
+            color: white;
+        }
+
+        footer {
+            background: #333;
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 768px) {
+            .mobile-menu { display: block; }
+            .nav-links { display: none; }
+            .hero-content h1 { font-size: 2.5rem; }
+            .about-content,
+            .contact-content { grid-template-columns: 1fr; gap: 2rem; }
+            section { padding: 60px 0; }
+            .btn.call,
+            .btn.wa { width: 100%; justify-content: center; font-size: 1.15rem; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">
+                <img src="https://uploads.onecompiler.io/43748udj2/1780742591310/photo_2026-06-06_10-55-18.jpg" alt="Clinic Logo">
+                <span>Shree Manju Homoeopathic Clinic And Health Care Centre</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#testimonials">Testimonials</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <div class="mobile-menu">
+                <i class="fas fa-bars"></i>
+            </div>
+        </nav>
+    </header>
+
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>Natural Healing for Complete Wellness</h1>
+            <p>Experience the power of homeopathy with personalized treatment plans tailored to your unique needs</p>
+            <a href="#contact" class="cta-button">Book Appointment</a>
+        </div>
+    </section>
+
+    <section id="about" class="about">
+        <div class="container">
+            <h2>About Our Clinic</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <div class="about-highlight">
+                        <h3>Trusted Natural Care</h3>
+                        <p>We focus on gentle, personalized homeopathic treatment for long-term wellness and better quality of life.</p>
+                    </div>
+                    <p>With over 5 years of experience, Shree Manju Homoeopathic Clinic And Health Care Centre has been dedicated to providing natural, safe, and effective treatments for patients of all ages.</p>
+                    <p>Our holistic approach treats the root cause of illness, not just the symptoms, promoting long-term health and well-being.</p>
+                    <div class="about-badges">
+                        <span class="about-badge">Certified Homeopaths</span>
+                        <span class="about-badge">Personalized Treatment</span>
+                        <span class="about-badge">100% Natural Remedies</span>
+                    </div>
+                </div>
+                <div class="about-image">
+                    <img src="https://uploads.onecompiler.io/43748udj2/44rg72j7t/photo_2026-06-06_19-05-28.jpg" alt="Homeopathic Consultation">
+                    <div class="doctor-name">Dr. Anil Kumar Bind</div>
+                    <div class="doctor-subtitle">B.H.M.S (D.B.R.A.U), (C.N.S) certified nutrition specialist</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="services">
+        <div class="container">
+            <h2>Our Specialties</h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-head-side-cough"></i></div>
+                    <h3>Cancer Support Care</h3>
+                    <p>Supportive homeopathic care focused on comfort, strength, and quality of life alongside standard medical treatment.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-notes-medical"></i></div>
+                    <h3>Oral Care</h3>
+                    <p>Supportive care for oral conditions such as mouth ulcers, lichen planus, and recurring irritation.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-child"></i></div>
+                    <h3>Pediatric Care</h3>
+                    <p>Gentle remedies for children's health issues including allergies, infections, and behavioral concerns.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-heartbeat"></i></div>
+                    <h3>Chronic Conditions</h3>
+                    <p>Effective treatment support for diabetes, hypertension, asthma, and other chronic ailments.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-female"></i></div>
+                    <h3>Women's Health</h3>
+                    <p>Specialized care for PCOS, menstrual disorders, infertility, and menopause symptoms.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-spa"></i></div>
+                    <h3>Skin & Hair</h3>
+                    <p>Natural solutions for acne, eczema, psoriasis, hair loss, and dandruff.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-weight"></i></div>
+                    <h3>Weight Management</h3>
+                    <p>Holistic weight loss and gain programs without harmful side effects.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-shield-alt"></i></div>
+                    <h3>Immunity Boost</h3>
+                    <p>Strengthen your immune system naturally for better resistance to infections.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="testimonials" class="testimonial">
+        <div class="container">
+            <h2>What Our Patients Say</h2>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    <p>"My chronic migraines are completely gone after 3 months of treatment. Highly recommend!"</p>
+                    <h4>- Priya S.</h4>
+                </div>
+                <div class="testimonial-card">
+                    <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    <p>"My daughter's eczema cleared up completely. No side effects at all!"</p>
+                    <h4>- Ramesh K.</h4>
+                </div>
+                <div class="testimonial-card">
+                    <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    <p>"Lost 12 kgs in 4 months naturally. Feeling energetic and healthy!"</p>
+                    <h4>- Anita M.</h4>
+                </div>
+                <div class="testimonial-card">
+                    <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    <p>"I will suggest you to once try homoeopathic.. definitely you get good results which can't cure by allopathic medicine."</p>
+                    <h4>- sunil B.</h4>
+                </div>
+                <div class="testimonial-card">
+                    <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    <p>"The prescribed medicines worked well, and I started feeling better within a few weeks The consultation was smooth, and the treatment was effective."</p>
+                    <h4>- sunita</h4>
+                </div>
+                <div class="testimonial-card">
+                    <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    <p>"Excellent treatment and caring doctor. Highly satisfied with the consultation and results."</p>
+                    <h4>- mohit k.</h4>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="contact">
+        <div class="container">
+            <h2>Book Your Appointment</h2>
+            <div class="action-buttons">
+                <a class="btn call" href="tel:9004530642">📞 9004530642</a>
+                <a class="btn wa" href="https://wa.me/919695333643">💬 WhatsApp</a>
+            </div>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <h3>Get In Touch</h3>
+                    <div class="contact-cards">
+                        <div class="contact-card">
+                            <i class="fas fa-mobile-alt"></i>
+                            <div><strong>Mobile :-</strong><span>+91 96953 33643,<br>+91 90045 30642</span></div>
+                        </div>
+                        <div class="contact-card">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <div><strong>Address :-</strong><span>Answa Dautpur, Handia, Prayagraj, Uttar Pradesh, Pincode 221503</span></div>
+                        </div>
+                        <div class="contact-card">
+                            <i class="fas fa-clock"></i>
+                            <div><strong>Timing :-</strong><span>Mon-Sat: 10AM - 7PM<br>Sunday: 10AM - 2PM</span></div>
+                        </div>
+                    </div>
+                </div>
+                <form class="contact-form" onsubmit="submitForm(event)">
+                    <div class="form-group">
+                        <input type="text" placeholder="Your Name" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="tel" placeholder="Phone Number" required>
+                    </div>
+                    <div class="form-group">
+                        <textarea placeholder="Your Message" required></textarea>
+                    </div>
+                    <button type="submit" class="cta-button" style="width: 100%; margin-top: 1rem;">Book My Appointment</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 Shree Manju Homoeopathic Clinic And Health Care Centre. All rights reserved. | Healing Naturally Since 2020</p>
+        </div>
+    </footer>
+
+    <script>
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            });
+        });
+
+        function submitForm(event) {
+            event.preventDefault();
+            alert('Thank you for your message! We will contact you within 24 hours.');
+            event.target.reset();
+        }
+
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            header.style.background = window.scrollY > 100
+                ? 'rgba(74, 144, 226, 0.95)'
+                : 'linear-gradient(135deg, #4a90e2, #7b68ee)';
+        });
+    </script>
+</body>
+</html>
