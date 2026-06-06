@@ -579,15 +579,17 @@ integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5BujZqJL
                         </div>
                     </div>
                 </div>
-                <form class="contact-form" onsubmit="submitForm(event)">
+                <form class="contact-form" action="https://api.web3forms.com/submit" method="POST">
+                    <input type="hidden" name="access_key" value="32a05b7e-fecc-4023-be8f-bd863b7e9458">
+                    <input type="checkbox" name="botcheck" class="hidden" style="display: none;">
                     <div class="form-group">
-                        <input type="text" placeholder="Your Name" required>
+                        <input type="text" name="name" placeholder="Your Name" required>
                     </div>
                     <div class="form-group">
-                        <input type="tel" placeholder="Phone Number" required>
+                        <input type="tel" name="phone" placeholder="Phone Number" required>
                     </div>
                     <div class="form-group">
-                        <textarea placeholder="Your Message" required></textarea>
+                        <textarea name="message" placeholder="Your Message" required></textarea>
                     </div>
                     <button type="submit" class="cta-button" style="width: 100%; margin-top: 1rem;">Book My Appointment</button>
                 </form>
@@ -609,12 +611,6 @@ integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5BujZqJL
                 if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
             });
         });
-
-        function submitForm(event) {
-            event.preventDefault();
-            alert('Thank you for your message! We will contact you within 24 hours.');
-            event.target.reset();
-        }
 
         window.addEventListener('scroll', () => {
             const header = document.querySelector('header');
