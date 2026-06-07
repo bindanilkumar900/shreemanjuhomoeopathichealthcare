@@ -362,7 +362,8 @@ integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5BujZqJL
         }
 
         .btn.call,
-        .btn.wa {
+        .btn.wa,
+        .btn.gmail {
             padding: 18px 34px;
             font-size: 1.3rem;
             font-weight: 700;
@@ -383,10 +384,39 @@ integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5BujZqJL
             background: #25d366;
         }
 
+        .btn.gmail {
+            background: #ea4335;
+        }
+
         .btn.call:hover,
-        .btn.wa:hover {
+        .btn.wa:hover,
+        .btn.gmail:hover {
             transform: translateY(-3px);
             box-shadow: 0 10px 25px rgba(0,0,0,0.18);
+            color: white;
+        }
+
+        .btn.razorpay {
+            width: 100%;
+            padding: 18px;
+            font-size: 1.3rem;
+            font-weight: 700;
+            border-radius: 50px;
+            text-decoration: none;
+            color: white;
+            background: #F37254;
+            border: none;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .btn.razorpay:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(243,114,84,0.4);
             color: white;
         }
 
@@ -410,7 +440,8 @@ integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5BujZqJL
             .contact-content { grid-template-columns: 1fr; gap: 2rem; }
             section { padding: 60px 0; }
             .btn.call,
-            .btn.wa { width: 100%; justify-content: center; font-size: 1.15rem; }
+            .btn.wa,
+            .btn.gmail { width: 100%; justify-content: center; font-size: 1.15rem; }
         }
     </style>
 </head>
@@ -570,6 +601,10 @@ integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5BujZqJL
                             <div><strong>Mobile :-</strong><span>+91 96953 33643,<br>+91 90045 30642</span></div>
                         </div>
                         <div class="contact-card">
+                            <i class="fas fa-envelope"></i>
+                            <div><strong>Email :-</strong><span>bindsanjay1980@gmail.com</span></div>
+                        </div>
+                        <div class="contact-card">
                             <i class="fas fa-map-marker-alt"></i>
                             <div><strong>Address :-</strong><span>Answa Dautpur, Handia, Prayagraj, Uttar Pradesh, Pincode 221503</span></div>
                         </div>
@@ -579,20 +614,24 @@ integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5BujZqJL
                         </div>
                     </div>
                 </div>
-                <form class="contact-form" action="https://api.web3forms.com/submit" method="POST">
-                    <input type="hidden" name="access_key" value="32a05b7e-fecc-4023-be8f-bd863b7e9458">
-                    <input type="checkbox" name="botcheck" class="hidden" style="display: none;">
+                <div class="contact-form">
                     <div class="form-group">
-                        <input type="text" name="name" placeholder="Your Name" required>
+                        <input type="text" id="name" name="name" placeholder="Your Name" required>
                     </div>
                     <div class="form-group">
-                        <input type="tel" name="phone" placeholder="Phone Number" required>
+                        <input type="text" id="gender" name="gender" placeholder="Your Gender" required>
                     </div>
                     <div class="form-group">
-                        <textarea name="message" placeholder="Your Message" required></textarea>
+                        <input type="tel" id="phone" name="phone" placeholder="Phone Number" required>
                     </div>
-                    <button type="submit" class="cta-button" style="width: 100%; margin-top: 1rem;">Book My Appointment</button>
-                </form>
+                    <div class="form-group">
+                        <input type="email" id="email" name="email" placeholder="Your Gmail" required>
+                    </div>
+                    <div class="form-group">
+                        <textarea id="address" name="address" placeholder="Your Address" required></textarea>
+                    </div>
+                    <button type="button" class="btn razorpay" id="rzp-button">💰 Pay & Book Appointment</button>
+                </div>
             </div>
         </div>
     </section>
@@ -603,6 +642,7 @@ integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5BujZqJL
         </div>
     </footer>
 
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
     <script>
         document.querySelectorAll('a[href^="#"]').forEach(anchor => {
             anchor.addEventListener('click', function (e) {
@@ -618,6 +658,45 @@ integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5BujZqJL
                 ? 'rgba(74, 144, 226, 0.95)'
                 : 'linear-gradient(135deg, #4a90e2, #7b68ee)';
         });
+
+        document.getElementById('rzp-button').onclick = function(e) {
+            var name = document.getElementById('name').value;
+            var email = document.getElementById('email').value;
+            var phone = document.getElementById('phone').value;
+            
+            if (!name || !email || !phone) {
+                alert('Please fill Name, Email and Phone Number before payment');
+                return;
+            }
+            
+            var options = {
+                key: 'rzp_live_SypaPcKeKCNevY',
+                amount: 1,
+                currency: 'INR',
+                name: 'Shree Manju Homoeopathic Clinic',
+                description: 'Appointment Booking Fee',
+                image: 'https://uploads.onecompiler.io/43748udj2/1780742591310/photo_2026-06-06_10-55-18.jpg',
+                prefill: {
+                    name: name,
+                    email: email,
+                    contact: phone
+                },
+                theme: {
+                    color: '#4a90e2'
+                },
+                handler: function(response) {
+                    alert('Payment Successful! Payment ID: ' + response.razorpay_payment_id);
+                },
+                modal: {
+                    ondismiss: function() {
+                        alert('Payment cancelled');
+                    }
+                }
+            };
+            var rzp = new Razorpay(options);
+            rzp.open();
+            e.preventDefault();
+        }
     </script>
 </body>
 </html>
